@@ -7619,7 +7619,7 @@ dsh plugin --profile web add dshmarket
 - [ame-code/dsh-explorer-open](https://github.com/ame-code/dsh-explorer-open) — 给 Windows 资源管理器右键菜单加「通过 dsh 打开」：文件夹、文件夹空白处、任意文件都能用。点击后在对应文件夹启动 DeepSeek Harness 并新建会话；文件右键会把这个文件以 @ 引用预置进新会话草稿。Win11 新式菜单用打包 COM 组件，经典菜单 用注册表项；首次安装需要点一次证书受信（native/trust-cert.bat）。
 - [Edge-Echo/dsh-win-toolkit](https://github.com/Edge-Echo/dsh-win-toolkit) — 面向 DSH agent 的 Windows 原生工具：剪贴板读写、系统通知、hosts 文件查看与网络诊断，均返回结构化数据（带 UI 卡片），底层为防注入的 PowerShell。
 - [Han-1413141/dsh-wsl-native](https://github.com/Han-1413141/dsh-wsl-native) — 在同一个 Windows 窗口中使用 Windows 与原生 Linux DSH 会话，支持 WSL 环境切换和双向系统操作。
-- [jack-ranbo/dsh-wsl-expose](https://github.com/jack-ranbo/dsh-wsl-expose) — 从 WSL2 走 IPv6/IPv4 经反向代理（Lucky）把 DSH Web GUI 暴露到公网：/wan up 一键建立 socat 中继、Windows portproxy、防火墙与 trusted-host 白名单；域名与端口可在设置卡片或命令中配置。
+- [jack-ranbo/dsh-wsl-expose](https://github.com/jack-ranbo/dsh-wsl-expose) — 从 WSL2 走 IPv6/IPv4 经反向代理（Lucky）把 DSH Web GUI 暴露出去：/wan up 一键建立 socat 中继、Windows portproxy、防火墙与可选 trusted-host 白名单；在 DSH 0.2.2+ 上，域名、中继/转发端口和 fence 可在「插件」页的配置卡片里实时编辑（volatile 配置），与 /wan set-* 命令读写同一份值。
 - [Jumqyc/dsh-wsl-gpufix](https://github.com/Jumqyc/dsh-wsl-gpufix) — 为 WSL2 上的 DSH Landlock 沙箱追加 /dev/dxg 与 /proc 的读写授权，使受限的 agent bash 会话中也能使用 CUDA。
 - [King20260919/dsh-open-folder-visible](https://github.com/King20260919/dsh-open-folder-visible) — 修正 Windows 上「打开工作目录」：上游启动 explorer.exe 时带了 windowsHide，导致文件资源管理器窗口被创建为不可见，点击看似成功却什么都没出现。
 - [Koewen/dsh-window-size-lock](https://github.com/Koewen/dsh-window-size-lock) — 仅限 Windows（用 koffi 绑定 user32.dll，macOS/Linux 上不生效）。记住 DeepSeek Harness 主窗口的尺寸与位置：启动时恢复上次的位置和大小，并在宽限期内反复断言以压过默认布局；手动移动或调整窗口后自动保存为新锁定；最小化/最大化/全屏状态不会被记录；DSH 自行放置的默认矩形永远不会被采纳，应用自身的布局重置无法污染锁定；更换显示器时自动防屏外。兼容 DSH 0.2.1-rc.3+。
